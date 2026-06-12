@@ -411,7 +411,7 @@ class GP_OrthoNet(GuidedProjectionBase):
         A_sqrt = np.sqrt(A)
         XA = np.r_[VV,A,B,C,D,E,A_sqrt]
         if is_orient: ##always True
-            B,C,D,Nv4,n4_sqrt = self.mesh.orient(S0,A,B,C,D,Nv4)
+            B,C,D,Nv4,n4_sqrt = self.mesh.orient(S0,A,B,C,D,Nv4,is_diag)
             XA = np.r_[VV,A,B,C,D,E,A_sqrt]  
             XA = np.r_[XA, Nv4.flatten('F'),n4_sqrt]
         if is_r:
@@ -433,7 +433,7 @@ class GP_OrthoNet(GuidedProjectionBase):
         centers,r,coeff,Nv4 = interpolate_sphere(S0,S1,S2,S3,S4)
         if self.get_weight('Snet_orient'):
             A,B,C,D,E = coeff.reshape(5,-1)
-            _,_,_,Nv4,_ = self.mesh.orient(S0,A,B,C,D,Nv4)
+            _,_,_,Nv4,_ = self.mesh.orient(S0,A,B,C,D,Nv4,is_diag)
             #Nv4 = self.mesh.get_v4_orient_unit_normal()[1][self.mesh.ind_rr_star_v4f4]
             centers = S0+r[:,None]*Nv4
         if center:
@@ -601,7 +601,7 @@ class GP_OrthoNet(GuidedProjectionBase):
         elif self.get_weight('Snet_diagnet'):
             if 1:
                 "SSG-PROJECT"
-                orientrn = self.mesh.new_vertex_normals()
+                orientrn = self.mesh.new_vertex_normals(is_diagnet=True)
                 H,r = con_snet(orientrn,is_diagmesh=True,
                                is_uniqR=self.if_uniqradius,
                                assigned_r=self.assigned_snet_radius,

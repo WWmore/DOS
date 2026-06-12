@@ -42,8 +42,8 @@ if __name__ == '__main__':
     snet = a + r'/obj_snet'
     
     file = pq + r'/heart.obj' #
-    #file = anet + r'/knet1.obj'
-    file = snet + r'/wein99_opt_del2bdry.obj'
+    file = anet + r'/helical-minimal.obj'
+    #file = snet + r'/wein99_opt_del2bdry.obj'
 
     
     
@@ -51,6 +51,9 @@ if __name__ == '__main__':
     #equ = a +r'/obj_equilibrium'
     #file = equ + r'/M2_eq_quad2.obj' ##quad_dome
     #file = equ + r'/quad_dome.obj'
+    
+    mesh = r'/Users/wanghui/Desktop/geometrylab7/obj_cnet/weingarten_test'
+    file = mesh + r'/bumpmoe_cut_cnet_diag_snet+pq+isock.obj'
 
 
     #----------------------------------------

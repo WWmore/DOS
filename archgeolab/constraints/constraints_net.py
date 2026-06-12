@@ -314,15 +314,15 @@ def con_snet(orientrn,is_rrvstar=True,is_diagmesh=False,
     
     "this fun. is new added."
     def _con_unit_sphere_normal(c_v0,c_a,c_b,c_c,c_d,c_n): ##need definition of unitnormal
-        "N==-(2*A*Vx+B, 2*A*Vy+C, 2*A*Vz+D)"
+        "N==(2*A*Vx+B, 2*A*Vy+C, 2*A*Vz+D)"
         c_nx,c_ny,c_nz = c_n[arr1], c_n[arr1+numv], c_n[arr1+2*numv]
         c_vx,c_vy,c_vz = c_v0[arr1], c_v0[arr1+numv], c_v0[arr1+2*numv]
         def _con_coordinate(c_nx,c_vx,c_a,c_b):
-            "2*a*vx+b+nx = 0"
+            "2*a*vx+b-nx = 0" ##sign
             col = np.r_[c_nx,c_vx,c_a,c_b]
             row = np.tile(arr1, 4)
             one = np.ones(numv)
-            data = np.r_[one,2*X[c_a],2*X[c_vx],one]
+            data = np.r_[-one,2*X[c_a],2*X[c_vx],one]
             r = 2*X[c_a]*X[c_vx]
             H = sparse.coo_matrix((data,(row,col)), shape=(numv, N))
             return H,r
