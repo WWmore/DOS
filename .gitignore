@@ -17,3 +17,13 @@ archgeolab/constraints/__pycache__/constraints_glide.cpython-39.pyc
 objs/obj_anet/knet1.obj
 /objs
 *.obj
+*.obj
+*.obj
+/objs
+/objs
+/objs/obj_snet
+/objs/obj_pq
+/objs/obj_equilibrium
+/objs/obj_anet
+/objs/obj_anet
+*.obj
