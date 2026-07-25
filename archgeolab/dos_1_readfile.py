@@ -13,8 +13,14 @@ Created on Sun Dec 18 22:16:21 2022
 # For inquiries contact hui.wang.1@kaust.edu.sa
 
 #------------------------------------------------------------------------------
+#import os
+#os.environ['KMP_DUPLICATE_LIB_OK']='True'
 import os
-os.environ['KMP_DUPLICATE_LIB_OK']='True'
+# 禁用Qt6相关后端
+os.environ["QT_API"] = "pyqt5"
+os.environ["ETS_TOOLKIT"] = "qt"
+# 屏蔽vtk/mayavi自动加载Qt6逻辑
+os.environ["VTK_USE_QT6"] = "0"
 
 import sys
 

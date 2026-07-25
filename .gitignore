@@ -6,3 +6,14 @@
 archgeolab/constraints/__pycache__/constraints_glide.cpython-39.pyc
 *.pyc
 .DS_Store
+/archgeolab
+*.obj
+*.obj
+/objs
+/objs/obj_pq
+/objs/obj_pq
+/objs
+*.obj
+objs/obj_anet/knet1.obj
+/objs
+*.obj
